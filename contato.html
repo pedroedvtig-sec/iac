@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Instituto Ação Cidadã</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <a href="index.html" class="logo">Instituto <span>Ação Cidadã</span></a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="voluntarios.html">Voluntários</a>
+            <a href="contato.html">Contato</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <!-- TÍTULO -->
+    <div class="hero" style="padding: 3.5rem 2rem;">
+        <h1 style="font-size: 2rem;">Entre em Contato</h1>
+        <p>Tem alguma dúvida ou quer saber mais sobre o Instituto? Fale conosco!</p>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <section>
+        <div class="contact-grid">
+
+            <!-- FORMULÁRIO DE CONTATO -->
+            <div>
+                <div class="form-container" style="margin: 0;">
+
+                    <!-- Alerta: aparece após o envio -->
+                    <div id="alerta" class="alert" style="display: none;"></div>
+
+                    <h2 style="color: #1a6e35; margin-bottom: 1.5rem; font-size: 1.4rem;">
+                        Envie uma Mensagem
+                    </h2>
+
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Seu nome completo"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="seu@email.com"
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assunto">Assunto</label>
+                        <input
+                            type="text"
+                            id="assunto"
+                            placeholder="Sobre o que você quer falar?"
+                            maxlength="200"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea
+                            id="mensagem"
+                            placeholder="Escreva sua mensagem aqui..."
+                        ></textarea>
+                    </div>
+
+                    <button class="btn-submit" onclick="enviarContato()">
+                        Enviar Mensagem
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <div class="contact-info">
+
+                <h3>📍 Localização</h3>
+                <p>
+                    Rua das Flores, 123 – Centro<br>
+                    São Paulo – SP, CEP 01310-000
+                </p>
+
+                <h3 style="margin-top: 1.5rem;">📧 E-mail</h3>
+                <p>
+                    <a href="mailto:contato@acaocidada.org.br">
+                        contato@acaocidada.org.br
+                    </a>
+                </p>
+
+                <h3 style="margin-top: 1.5rem;">📞 Telefone</h3>
+                <p>
+                    <a href="tel:+551100000000">(11) 0000-0000</a>
+                </p>
+
+                <h3 style="margin-top: 1.5rem;">🕐 Horário de Atendimento</h3>
+                <p>
+                    Segunda a Sexta: 8h às 18h<br>
+                    Sábado: 8h às 12h
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p><strong>Instituto Ação Cidadã</strong></p>
+        <p>Educação · Inclusão · Diversidade</p>
+        <p>© 2025 Instituto Ação Cidadã · Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        function enviarContato() {
+
+            // Pega os valores dos campos
+            var nome     = document.getElementById('nome').value.trim();
+            var email    = document.getElementById('email').value.trim();
+            var assunto  = document.getElementById('assunto').value.trim();
+            var mensagem = document.getElementById('mensagem').value.trim();
+
+            // Validação dos campos obrigatórios
+            if (nome === '') {
+                mostrarAlerta('erro', 'Por favor, informe seu nome completo.');
+                return;
+            }
+
+            if (email === '') {
+                mostrarAlerta('erro', 'Por favor, informe seu e-mail.');
+                return;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                mostrarAlerta('erro', 'Por favor, informe um e-mail válido.');
+                return;
+            }
+
+            if (mensagem === '') {
+                mostrarAlerta('erro', 'Por favor, escreva sua mensagem.');
+                return;
+            }
+
+            // Monta o objeto do contato (igual à estrutura do banco)
+            var contato = {
+                id:         Date.now(),
+                nome:       nome,
+                email:      email,
+                assunto:    assunto,
+                mensagem:   mensagem,
+                data_envio: new Date().toLocaleString('pt-BR')
+            };
+
+            // Lê a lista atual do localStorage (ou cria uma lista vazia)
+            var lista = JSON.parse(localStorage.getItem('iac_contatos') || '[]');
+
+            // Adiciona o novo contato na lista
+            lista.push(contato);
+
+            // Salva a lista atualizada no localStorage
+            localStorage.setItem('iac_contatos', JSON.stringify(lista));
+
+            // Mostra mensagem de sucesso
+            mostrarAlerta('sucesso', '✅ Mensagem enviada com sucesso! Responderemos em breve.');
+
+            // Limpa o formulário
+            document.getElementById('nome').value     = '';
+            document.getElementById('email').value    = '';
+            document.getElementById('assunto').value  = '';
+            document.getElementById('mensagem').value = '';
+        }
+
+        function mostrarAlerta(tipo, texto) {
+            var alerta = document.getElementById('alerta');
+            alerta.style.display = 'block';
+
+            if (tipo === 'sucesso') {
+                alerta.className = 'alert alert-success';
+            } else {
+                alerta.className = 'alert alert-error';
+            }
+
+            alerta.textContent = texto;
+            alerta.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

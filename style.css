@@ -1,0 +1,350 @@
+/* =============================================
+   INSTITUTO AÇÃO CIDADÃ - Estilos Globais
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background: #f8f9fa;
+}
+
+/* ---- HEADER / NAV ---- */
+header {
+    background: #1a6e35;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+}
+
+.logo span { color: #ffcc00; }
+
+nav a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+nav a:hover { color: #ffcc00; }
+
+/* ---- HERO ---- */
+.hero {
+    background: linear-gradient(135deg, #1a6e35 0%, #1565c0 100%);
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 620px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+    line-height: 1.7;
+}
+
+/* ---- BOTÕES ---- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary { background: #ffcc00; color: #1a6e35; }
+.btn-primary:hover {
+    background: #ffd740;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    margin-left: 1rem;
+}
+.btn-outline:hover { background: white; color: #1a6e35; }
+
+.btn-verde {
+    background: transparent;
+    color: #1a6e35;
+    border: 2px solid #1a6e35;
+    margin-left: 1rem;
+}
+.btn-verde:hover { background: #1a6e35; color: white; }
+
+/* ---- SEÇÕES ---- */
+section {
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 1.9rem;
+    color: #1a6e35;
+    text-align: center;
+    margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+}
+
+.full-width-section {
+    background: #eaf4ec;
+    padding: 4rem 2rem;
+    margin: 0;
+}
+
+.full-width-section .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---- CARDS ---- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-top: 4px solid #1a6e35;
+}
+
+.card h3 { color: #1a6e35; margin-bottom: 0.75rem; font-size: 1.1rem; }
+.card p  { color: #555; line-height: 1.7; font-size: 0.95rem; }
+
+/* ---- STATS ---- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.stat-card .number { font-size: 2.4rem; font-weight: 700; color: #1a6e35; }
+.stat-card .label  { color: #666; font-size: 0.9rem; margin-top: 0.25rem; }
+
+/* ---- FORMULÁRIO ---- */
+.form-container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+}
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    outline: none;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus { border-color: #1a6e35; background: white; }
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.btn-submit {
+    width: 100%;
+    background: #1a6e35;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+}
+.btn-submit:hover { background: #155a2a; }
+
+/* ---- ALERTAS ---- */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.alert-error   { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+/* ---- TABELA ---- */
+.table-container { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+thead { background: #1a6e35; color: white; }
+th, td { padding: 0.9rem 1.1rem; text-align: left; font-size: 0.9rem; }
+tr:nth-child(even) { background: #f5f5f5; }
+tr:hover { background: #e8f5e9; transition: background 0.15s; }
+
+/* ---- CONTATO GRID ---- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contact-info h3 { color: #1a6e35; margin-bottom: 0.75rem; font-size: 1.1rem; }
+.contact-info p  { margin-bottom: 0.6rem; color: #555; line-height: 1.6; font-size: 0.95rem; }
+.contact-info a  { color: #1a6e35; text-decoration: none; }
+.contact-info a:hover { text-decoration: underline; }
+
+/* ---- SOBRE ---- */
+.sobre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.valor-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    text-align: center;
+}
+
+.valor-card .icone { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.valor-card h3 { color: #1a6e35; margin-bottom: 0.5rem; }
+.valor-card p  { color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+/* ---- ADMIN ---- */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.badge {
+    background: #1a6e35;
+    color: white;
+    padding: 0.2rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.btn-limpar {
+    background: #c62828;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-limpar:hover { background: #b71c1c; }
+
+.vazio {
+    text-align: center;
+    padding: 2.5rem;
+    color: #999;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+/* ---- FOOTER ---- */
+footer {
+    background: #111d11;
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    line-height: 1.9;
+}
+footer strong { color: white; }
+
+/* ---- RESPONSIVO ---- */
+@media (max-width: 768px) {
+    .hero h1         { font-size: 1.7rem; }
+    .btn-outline     { margin-left: 0; margin-top: 0.75rem; }
+    .contact-grid    { grid-template-columns: 1fr; }
+    nav a            { margin-left: 0.6rem; font-size: 0.8rem; }
+    header           { flex-wrap: wrap; gap: 0.75rem; }
+}
