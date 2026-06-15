@@ -1,6 +1,5 @@
 -- ============================================
 -- INSTITUTO AÇÃO CIDADÃ - Script do Banco
--- Execute isso no MySQL Workbench
 -- ============================================
 
 CREATE DATABASE IF NOT EXISTS iac_db
