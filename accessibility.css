@@ -1,0 +1,397 @@
+/* ============================================
+   WIDGET DE ACESSIBILIDADE - Instituto Ação Cidadã
+   ============================================ */
+
+#accessibility-widget {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 99999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+}
+
+#accessibility-toggle {
+    width: 54px;
+    height: 54px;
+    background: #1a6e35;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.55rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+#accessibility-toggle:hover {
+    background: #155a2a;
+    transform: scale(1.08);
+}
+
+#accessibility-toggle:focus-visible {
+    outline: 3px solid #ffcc00;
+    outline-offset: 3px;
+}
+
+#accessibility-panel {
+    position: absolute;
+    bottom: 66px;
+    right: 0;
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.1rem 1rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    width: 230px;
+    border: 1px solid #dde;
+    animation: acc-slide-in 0.15s ease-out;
+}
+
+@keyframes acc-slide-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+#accessibility-panel[hidden] { display: none; }
+
+#accessibility-panel h3 {
+    color: #1a6e35;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.acc-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+}
+
+.acc-btn {
+    background: #f4f4f4;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 0.7rem 0.4rem 0.6rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    font-family: inherit;
+    color: #333;
+}
+
+.acc-btn:hover {
+    border-color: #1a6e35;
+    background: #eaf4ec;
+}
+
+.acc-btn:focus-visible {
+    outline: 3px solid #1a6e35;
+    outline-offset: 2px;
+}
+
+.acc-btn[aria-pressed="true"] {
+    background: #1a6e35;
+    border-color: #1a6e35;
+    color: #fff;
+}
+
+.acc-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.acc-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+}
+
+#accessibility-reset {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid #ccc;
+    border-radius: 7px;
+    padding: 0.42rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+    color: #666;
+    font-family: inherit;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+#accessibility-reset:hover {
+    border-color: #c62828;
+    color: #c62828;
+    background: #fff5f5;
+}
+
+#accessibility-reset:focus-visible {
+    outline: 3px solid #1a6e35;
+    outline-offset: 2px;
+}
+
+
+/* ============================================
+   TEXTO MAIOR (+20% no tamanho raiz)
+   ============================================ */
+html.acc-font-size {
+    font-size: 120%;
+}
+
+
+/* ============================================
+   ESCALA DE CINZA
+   ============================================ */
+html.acc-grayscale {
+    filter: grayscale(100%);
+}
+
+
+/* ============================================
+   TEMA ESCURO — mantém as cores do site (#1a6e35 / #1565c0 / #ffcc00)
+   ============================================ */
+html.acc-dark body {
+    background: #181818;
+    color: #d8d8d8;
+}
+
+html.acc-dark header {
+    background: #1a6e35; /* cor original do site */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+html.acc-dark .hero {
+    background: linear-gradient(135deg, #1a6e35 0%, #1565c0 100%); /* original */
+}
+
+html.acc-dark section {
+    background: transparent;
+}
+
+html.acc-dark .section-title  { color: #4ade80; }
+html.acc-dark .section-subtitle { color: #999; }
+
+html.acc-dark .full-width-section { background: #1e261e; }
+
+html.acc-dark .card {
+    background: #242424;
+    border-top-color: #2da05e;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.45);
+}
+html.acc-dark .card h3 { color: #4ade80; }
+html.acc-dark .card p  { color: #bbb; }
+
+html.acc-dark .stat-card {
+    background: #242424;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+html.acc-dark .stat-card .number { color: #4ade80; }
+html.acc-dark .stat-card .label  { color: #999; }
+
+html.acc-dark .form-container {
+    background: #242424;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+html.acc-dark .form-group label { color: #ccc; }
+html.acc-dark .form-group input,
+html.acc-dark .form-group textarea,
+html.acc-dark .form-group select {
+    background: #181818;
+    border-color: #444;
+    color: #d8d8d8;
+}
+html.acc-dark .form-group input:focus,
+html.acc-dark .form-group textarea:focus {
+    border-color: #4ade80;
+    background: #1e1e1e;
+}
+
+html.acc-dark .btn-verde {
+    color: #4ade80;
+    border-color: #4ade80;
+}
+html.acc-dark .btn-verde:hover { background: #1a6e35; color: #fff; }
+
+html.acc-dark .valor-card { background: #242424; }
+html.acc-dark .valor-card h3 { color: #4ade80; }
+html.acc-dark .valor-card p  { color: #aaa; }
+
+html.acc-dark .contact-info h3 { color: #4ade80; }
+html.acc-dark .contact-info p  { color: #bbb; }
+html.acc-dark .contact-info a  { color: #4ade80; }
+
+html.acc-dark table { background: #242424; }
+html.acc-dark thead { background: #1a6e35; }
+html.acc-dark td    { color: #d0d0d0; }
+html.acc-dark tr:nth-child(even) { background: #1e1e1e; }
+html.acc-dark tr:hover { background: #1e261e; }
+
+html.acc-dark .vazio { background: #242424; color: #888; }
+
+html.acc-dark .alert-success { background: #1a2e1c; color: #6fcf7a; border-color: #2a6e35; }
+html.acc-dark .alert-error   { background: #2e1a1a; color: #f47878; border-color: #7a2828; }
+
+/* Widget no dark */
+html.acc-dark #accessibility-panel {
+    background: #242424;
+    border-color: #444;
+}
+html.acc-dark #accessibility-panel h3 { color: #4ade80; }
+html.acc-dark .acc-btn {
+    background: #333;
+    border-color: #555;
+    color: #ccc;
+}
+html.acc-dark .acc-btn:hover  { border-color: #4ade80; background: #1e261e; }
+html.acc-dark .acc-btn[aria-pressed="true"] { background: #1a6e35; border-color: #4ade80; color: #fff; }
+html.acc-dark #accessibility-reset { color: #999; border-color: #555; }
+html.acc-dark #accessibility-reset:hover { color: #f87171; border-color: #f87171; background: #2a1a1a; }
+
+
+/* ============================================
+   ALTO CONTRASTE
+   ============================================ */
+html.acc-contrast body {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+html.acc-contrast header {
+    background: #000 !important;
+    border-bottom: 3px solid #ffff00;
+}
+
+html.acc-contrast .logo       { color: #ffff00 !important; }
+html.acc-contrast .logo span  { color: #fff !important; }
+html.acc-contrast nav a       { color: #fff !important; }
+html.acc-contrast nav a:hover { color: #ffff00 !important; }
+
+html.acc-contrast .hero {
+    background: #000 !important;
+    border-bottom: 2px solid #ffff00;
+}
+html.acc-contrast .hero h1 { color: #ffff00 !important; text-shadow: none; }
+html.acc-contrast .hero p  { color: #fff !important; opacity: 1 !important; }
+
+html.acc-contrast .btn-primary {
+    background: #ffff00 !important;
+    color: #000 !important;
+    border: 2px solid #ffff00 !important;
+}
+html.acc-contrast .btn-outline {
+    background: transparent !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+}
+html.acc-contrast .btn-outline:hover { background: #ffff00 !important; color: #000 !important; }
+html.acc-contrast .btn-verde {
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+}
+html.acc-contrast .btn-verde:hover { background: #ffff00 !important; color: #000 !important; }
+html.acc-contrast .btn-submit { background: #ffff00 !important; color: #000 !important; }
+
+html.acc-contrast .section-title    { color: #ffff00 !important; }
+html.acc-contrast .section-subtitle { color: #fff !important; }
+
+html.acc-contrast .full-width-section {
+    background: #111 !important;
+    border-top: 2px solid #ffff00;
+    border-bottom: 2px solid #ffff00;
+}
+
+html.acc-contrast .card {
+    background: #000 !important;
+    border: 2px solid #ffff00 !important;
+    border-top: 4px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+html.acc-contrast .card h3 { color: #ffff00 !important; }
+html.acc-contrast .card p  { color: #fff !important; }
+
+html.acc-contrast .stat-card {
+    background: #000 !important;
+    border: 2px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+html.acc-contrast .stat-card .number { color: #ffff00 !important; }
+html.acc-contrast .stat-card .label  { color: #fff !important; }
+
+html.acc-contrast .form-container {
+    background: #000 !important;
+    border: 2px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+html.acc-contrast .form-group label { color: #ffff00 !important; }
+html.acc-contrast .form-group input,
+html.acc-contrast .form-group textarea,
+html.acc-contrast .form-group select {
+    background: #000 !important;
+    border-color: #ffff00 !important;
+    color: #fff !important;
+}
+
+html.acc-contrast .valor-card {
+    background: #000 !important;
+    border: 2px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+html.acc-contrast .valor-card h3 { color: #ffff00 !important; }
+html.acc-contrast .valor-card p  { color: #fff !important; }
+
+html.acc-contrast .contact-info h3 { color: #ffff00 !important; }
+html.acc-contrast .contact-info p  { color: #fff !important; }
+html.acc-contrast .contact-info a  { color: #ffff00 !important; }
+
+html.acc-contrast table { background: #000 !important; border: 2px solid #ffff00 !important; box-shadow: none !important; }
+html.acc-contrast thead { background: #111 !important; }
+html.acc-contrast th    { color: #ffff00 !important; }
+html.acc-contrast td    { color: #fff !important; border-bottom: 1px solid #333; }
+html.acc-contrast tr:nth-child(even) { background: #111 !important; }
+html.acc-contrast tr:hover           { background: #1a1a00 !important; }
+
+html.acc-contrast footer {
+    background: #000 !important;
+    color: #fff !important;
+    border-top: 3px solid #ffff00;
+}
+html.acc-contrast footer strong { color: #ffff00 !important; }
+
+html.acc-contrast .vazio {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #ffff00;
+}
+
+html.acc-contrast .alert-success { background: #001a00 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+html.acc-contrast .alert-error   { background: #1a0000 !important; color: #ff4444 !important; border-color: #ff4444 !important; }
+
+/* Widget no contraste */
+html.acc-contrast #accessibility-toggle {
+    background: #000 !important;
+    border: 2px solid #ffff00;
+    color: #ffff00;
+}
+html.acc-contrast #accessibility-panel {
+    background: #000 !important;
+    border: 2px solid #ffff00 !important;
+}
+html.acc-contrast #accessibility-panel h3 { color: #ffff00 !important; }
+html.acc-contrast .acc-btn { background: #000 !important; border-color: #ffff00 !important; color: #fff !important; }
+html.acc-contrast .acc-btn:hover { background: #111 !important; }
+html.acc-contrast .acc-btn[aria-pressed="true"] { background: #ffff00 !important; color: #000 !important; }
+html.acc-contrast #accessibility-reset { color: #fff; border-color: #ffff00; background: transparent; }
+html.acc-contrast #accessibility-reset:hover { color: #ff4444; border-color: #ff4444; background: #1a0000; }
